@@ -1,0 +1,4 @@
+544b36378c4ed8878686a7784a830764cf2e123faa653d28799bfa16fbe369bf  src/pages/Watch.tsx
+49e38269ac93f80013eb9e6ace476fd5f2261f9dc5113d6eb59fe1c84bd2ff47  src/services/animeProvider.js
+de22b9aaecf4af464d535ba5414e7696cae50b0cc086cefcea873ed0ebabd628  server/anivaultClient.ts
+c77525abd34b96ab9e56ed6b97620efaa9a49dfdb1fd632b85e468033d583edd  tests/zanix-and-movies.test.ts

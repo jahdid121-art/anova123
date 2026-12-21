@@ -1,0 +1,4 @@
+d2944cff983b64952174c1a9d1cb51e608617a47a991d39c6f1f88c67aa770de  server/anivault/providers/anivexa.ts
+2089cd5c073a288395ababe4bd8a53b89d2fce4cff9e3c332fd0c53eed232890  server/anivaultClient.ts
+30ac3056f882d7634130a5e0788e53d24c4500cde30f1fa184f4c3c13c071857  src/services/animeProvider.js
+2d8fc0a5208322340e5085110586edca975f32094984c702a7a8e319fc3189ed  src/pages/Watch.tsx

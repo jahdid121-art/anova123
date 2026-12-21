@@ -1,0 +1,23 @@
+AnOvA — POST-INTEGRATION VERIFICATION AUDIT
+The integration is reported as complete. Do NOT start another rewrite or redesign.
+Perform a read-only audit of the actual changes and verify the following:
+	1.	Confirm that only the three existing approved API clients are used at runtime:
+	●	AniVault: https://api.anova.cc.cd
+	●	Anivexa: https://api2.anova.cc.cd
+	●	ReNime: https://api3.anova.cc.cd
+	2.	Identify every remaining reference to Railway, Emnex, Zoko, MegaPlay, Kitsu, AniList and MAL. Classify each as runtime request, legacy code, static identity data, or harmless reference. Do not remove canonical ID data merely because external metadata calls were removed.
+	3.	Verify that all three API adapters correctly unwrap their actual response formats and map anime IDs, titles, episodes, servers and audio languages.
+	4.	Audit missing-title and missing-ID handling. Ensure incomplete provider metadata cannot silently authorize a wrong anime or episode, but do not reject valid results solely because an API does not supply an optional field.
+	5.	Verify manual server selection never silently resolves to a different server. Verify automatic fallback is only used in automatic mode.
+	6.	Inspect the actual diffs for all modified files. Report any regression risks, unused code, broken imports, or functionality accidentally removed.
+	7.	Run safe local checks: npm run build, npm run lint, and existing offline tests. Do not run destructive commands.
+	8.	Do not claim live API or browser playback success unless those tests were actually performed. Clearly distinguish verified, unverified, failed, and unsupported features.
+	9.	Do not modify files during this audit. Do not restart VPS services, change API configurations, or deploy.
+Return:
+	●	Exact modified file list
+	●	Remaining external runtime dependencies, if any
+	●	Three-API endpoint mapping
+	●	Test results
+	●	Known limitations and unresolved risks
+	●	Whether real browser playback still needs testing
+Important: This is an audit only. Make no code changes.

@@ -1,0 +1,646 @@
+switchSeqRef|preferredServerCategoryRef|pendingAniVaultAutoEpRef|handleSwitchAniVaultServer|isAutoFallback|fetchEpisodeServers|aniVaultServers|baseCats|prefCat|hasMalayalamDub|hasRaw" src/pages/Watch.tsx | head -n 120 || true
+929:  const [aniVaultServers, setAniVaultServers] = useState<any>(null);
+930:  const [aniVaultServersLoading, setAniVaultServersLoading] = useState<boolean>(false);
+941:  const preferredServerCategoryRef = useRef<string | null>(null);
+943:  const pendingAniVaultAutoEpRef = useRef<number | null>(null);
+1208:      preferredServerCategoryRef.current = null;
+1901:    if (preferredServerCategoryRef.current) {
+1902:      pendingAniVaultAutoEpRef.current = Number(episode || 1);
+2101:              preferredServerCategoryRef.current &&
+2102:              preferredServerCategoryRef.current !== 'sub' &&
+2103:              preferredServerCategoryRef.current !== 'englishDub'
+2137:            preferredServerCategoryRef.current &&
+2138:            preferredServerCategoryRef.current !== 'sub' &&
+2139:            preferredServerCategoryRef.current !== 'englishDub'
+2524:    if (!selectedAniVaultServerId || !aniVaultServers?.categories) return null;
+2525:    const cats = aniVaultServers.categories;
+2532:  }, [selectedAniVaultServerId, aniVaultServers]);
+3191:        const backupData = await animeProvider.fetchEpisodeServers(
+3278:    const cats = aniVaultServers?.categories;
+3288:    const prefCat = preferredServerCategoryRef.current;
+3297:      prefCat && Array.isArray(cats[prefCat]) && cats[prefCat].length > 0
+3298:        ? cats[prefCat]
+3329:  }, [server, audio, aniVaultServers, selectedAniVaultServerId]);
+3331:  const handleSwitchAniVaultServer = React.useCallback(async (srvItem: {
+3357:    preferredServerCategoryRef.current = resolvedCategory;
+3359:    pendingAniVaultAutoEpRef.current = null;
+3701:    if (!aniVaultServers || aniVaultServersLoading) return;
+3702:    if (Number(aniVaultServers.episode) !== epNum) return;
+3703:    if (pendingAniVaultAutoEpRef.current !== epNum) return;
+3705:    const targetCat = preferredServerCategoryRef.current;
+3706:    pendingAniVaultAutoEpRef.current = null;
+3709:    const cats = aniVaultServers.categories || {};
+3717:      handleSwitchAniVaultServer(chosen, { preserveTimestamp: false });
+3724:  }, [aniVaultServers, aniVaultServersLoading, episode, handleSwitchAniVaultServer]);
+3729:    if (aniVaultServersLoading || isResolvingSdkStream || isAniVaultSwitching) return;
+3736:    handleSwitchAniVaultServer(
+3754:  }, [zanixData, aniVaultServersLoading, isResolvingSdkStream, isAniVaultSwitching, activePlaybackUrl, selectedAniVaultServerId, audio, handleSwitchAniVaultServer]);
+4190:    const prefCat = preferredServerCategoryRef.current;
+4192:      prefCat && prefCat !== 'embed'
+4193:        ? prefCat
+4199:    const cats = aniVaultServers?.categories;
+4200:    const epMatches = !aniVaultServers?.episode || Number(aniVaultServers.episode) === Math.max(1, Number(episode || 1));
+4224:        handleSwitchAniVaultServer(nextAvSrv, { preserveTimestamp: true });
+4271:  }, [currentSelectedServerUrl, effectiveMultiServers, selectedServerIndex, markServerFailed, selectedAniVaultServerId, aniVaultServers, episode, audio, handleSwitchAniVaultServer]);
+4807:                          handleSwitchAniVaultServer(failedAniVaultServer);
+5417:              const epDls = Array.isArray(aniVaultServers?.episodeDownloads) ? aniVaultServers.episodeDownloads : [];
+5525:                    const baseCats = aniVaultServers?.categories || {};
+5527:                    const normalizedFallback = aniVaultServers
+5528:                      ? animeProvider.extractNormalizedServers(aniVaultServers, { type: audio === 'sub' ? 'sub' : 'dub' })
+5569:                        ...Object.keys(baseCats),
+5611:                      bucketMap[key] = mergeServersNoCap(baseCats[key], (normalizedFallback as any)[key], epCustomCats[key], zanixBucketExtras[key]);
+5688:                      const primaryDls = Array.isArray(aniVaultServers?.episodeDownloads) ? aniVaultServers.episodeDownloads : [];
+5798:                                (preferredServerCategoryRef.current === dubOpt.category ||
+5811:                                    if (targetSrv) handleSwitchAniVaultServer(targetSrv);
+5841:                                  handleSwitchAniVaultServer(subSrv);
+5842:                                } else if (aniVaultServers) {
+5845:                                  preferredServerCategoryRef.current = 'sub';
+5846:                                  pendingAniVaultAutoEpRef.current = Math.max(1, Number(episode || 1));
+5864:                                const prefCat = preferredServerCategoryRef.current;
+5866:                                  prefCat && prefCat !== 'sub' && prefCat !== 'embed' && Array.isArray(bucketMap[prefCat]) && bucketMap[prefCat].length > 0
+5867:                                    ? bucketMap[prefCat]
+5875:                                  handleSwitchAniVaultServer(dubSrv);
+5876:                                } else if (aniVaultServers) {
+5879:                                  preferredServerCategoryRef.current =
+5880:                                    prefCat && prefCat !== 'sub' && prefCat !== 'embed' ? prefCat : 'englishDub';
+5881:                                  pendingAniVaultAutoEpRef.current = Math.max(1, Number(episode || 1));
+5898:                        {aniVaultServersLoading && !aniVaultServers && !zanixData ? (
+5935:                                            onClick={() => handleSwitchAniVaultServer(srvItem)}
+6034:                              handleSwitchAniVaultServer(failedAniVaultServer);
+root@a596a18c75d6:~/AnOvA-frontend# 
+root@a596a18c75d6:~/AnOvA-frontend# echo "=== GIT DIFF: Watch.tsx ==="
+=== GIT DIFF: Watch.tsx ===
+root@a596a18c75d6:~/AnOvA-frontend# git diff src/pages/Watch.tsx
+diff --git a/src/pages/Watch.tsx b/src/pages/Watch.tsx
+index 8233762..f2a3328 100644
+--- a/src/pages/Watch.tsx
++++ b/src/pages/Watch.tsx
+@@ -1,3 +1,4 @@
++/* WAW_AUDIO_PATCHED */
+ // @ts-nocheck
+ import React, { useEffect, useState, useRef } from 'react';
+ import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
+@@ -26,6 +27,7 @@ import { titlesMatchStrictly, titlesMatchAny, isPlaceholderTitle } from '../lib/
+ 
+ import { getDynamicAnimeFallbackBanner, getDynamicAnimeFallbackPoster } from '../data/verifiedImages';
+ import animeProvider from '../services/animeProvider';
++import { zanixApi, type ZanixMatchResult } from '../lib/zanixApi';
+ 
+diff --git a/src/pages/Watch.tsx b/src/pages/Watch.tsx
+index 8233762..f2a3328 100644
+--- a/src/pages/Watch.tsx
++++ b/src/pages/Watch.tsx
+@@ -1,3 +1,4 @@
++/* WAW_AUDIO_PATCHED */
+ // @ts-nocheck
+ import React, { useEffect, useState, useRef } from 'react';
+ import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
+@@ -26,6 +27,7 @@ import { titlesMatchStrictly, titlesMatchAny, isPlaceholderTitle } from '../lib/
+ 
+ import { getDynamicAnimeFallbackBanner, getDynamicAnimeFallbackPoster } from '../data/verifiedImages';
+ import animeProvider from '../services/animeProvider';
++import { zanixApi, type ZanixMatchResult } from '../lib/zanixApi';
+ 
+ const cleanWatchTitle = (rawTitle?: string | null): string => {
+diff --git a/src/pages/Watch.tsx b/src/pages/Watch.tsx
+index 8233762..f2a3328 100644
+--- a/src/pages/Watch.tsx
++++ b/src/pages/Watch.tsx
+@@ -1,3 +1,4 @@
++/* WAW_AUDIO_PATCHED */
+ // @ts-nocheck
+ import React, { useEffect, useState, useRef } from 'react';
+ import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
+@@ -26,6 +27,7 @@ import { titlesMatchStrictly, titlesMatchAny, isPlaceholderTitle } from '../lib/
+ 
+ import { getDynamicAnimeFallbackBanner, getDynamicAnimeFallbackPoster } from '../data/verifiedImages';
+ import animeProvider from '../services/animeProvider';
++import { zanixApi, type ZanixMatchResult } from '../lib/zanixApi';
+ 
+ const cleanWatchTitle = (rawTitle?: string | null)
+: string => {
+   const t = String(rawTitle || '').trim();
+@@ -67,6 +69,7 @@ const toProxiedEmbedUrl = (url: string): string => {
+   if (
+     clean.includes('/api/sdk/proxy') ||
+     clean.includes('/api/anivault/proxy') ||
++    clean.includes('/api/zanix/proxy') ||
+     clean.includes('/api/proxy/hls') ||
+     clean.includes('/api/proxy/video') ||
+     clean.includes('/hls') ||
+@@ -429,7 +432,7 @@ const formatTrackLanguageName = (langCode?: string, fallbackName?: string): stri
+@@ -26,6 +27,7 @@ import { titlesMatchStrictly, titlesMatchAny, isPlaceholderTitle } from '../lib/
+ 
+lesMatchAny, isPlaceholderTitle } from '../lib/
+ 
+ import { getDynamicAnimeFallbackBanner, getDynamicAnimeFallbackPoster } from '../data/verifiedImages';
+ import animeProvider from '../services/animeProvider';
++import { zanixApi, type ZanixMatchResult } from '../lib/zanixApi';
+ 
+ const cleanWatchTitle = (rawTitle?: string | null): string => {
+   const t = String(rawTitle || '').trim();
+@@ -67,6 +69,7 @@ const toProxiedEmbedUrl = (url: string): string => {
+   if (
+     clean.includes('/api/sdk/proxy') ||
+     clean.includes('/api/anivault/proxy') ||
++    clean.includes('/api/zanix/proxy') ||
+     clean.includes('/api/proxy/hls') ||
+     clean.includes('/api/proxy/video') ||
+     clean.includes('/hls') ||
+@@ -429,7 +432,7 @@ const formatTrackLanguageName = (langCode?: string, fallbackName?: string): stri
+...skipping...
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a number, N.
+      Notes in parentheses indicate the behavior if N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N lines).
+  b  ^B  ESC-v      *  Backward one window (or N li
+nes).
+  z                 *  Forward  one window (and set window to N).
+  w                 *  Backward one window (and set window to N).
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
+  d  ^D             *  Forward  one half-window (and set half-window to N).
+  u  ^U             *  Backward one half-window (and set half-window to N).
+  ESC-)  RightArrow *  Right one half screen width (or N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width (or N positions).
+  ESC-}  ^RightArrow   Right to last column displayed.
+  ESC-{  ^LeftArrow    Left  to first column.
+  F                    Forward forever; like "tail -f".
+  ESC-F                Like F but stop when search pattern is found.
+  r  ^R  ^L            Repaint screen.
+  R                    Repaint screen, discarding b
+~
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a n
+umber, N.
+      Notes in parentheses indicate the behavior if
+ N is given.
+      A key preceded by a caret indicates the Ctrl 
+key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ --------------------------------------------------
+-------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N li
+nes).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N li
+nes).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N li
+nes).
+  b  ^B  ESC-v      *  Backward one window (or N lines).
+  z                 *  Forward  one window (and set window to N).
+  w                 *  Backward one window (and set window to N).
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
+  d  ^D             *  Forward  one half-window (and set half-window to N).
+  u  ^U             *  Backward one half-window (and set half-window to N).
+  ESC-)  RightArrow *  Right one half screen width (or N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width (or N positions).
+  ESC-}  ^RightArrow   Right to last column displayed.
+  ESC-{  ^LeftArrow    Left  to first column.
+  F                    Forward forever; like "tail -f".
+  ESC-F                Like F but stop when search pattern is found.
+  r  ^R  ^L            Repaint screen.
+  R                    Repaint screen, discarding b
+uffered input.
+        ---------------------------------------------------
+        Default "window" is the screen height.
+        Default "half-window" is half of the screen height.
+ ---------------------------------------------------------------------------
+
+                          SEARCHING
+
+  /pattern          *  Search forward for (N-th) matching line.
+tching line.
+  ?pattern          *  Search backward for (N-th) matching line.
+  n                 *  Repeat previous search (for N-th occurrence).
+  N                 *  Repeat previous search in reverse direction.
+  ESC-n             *  Repeat previous search, spanning files.
+  ESC-N             *  Repeat previous search, reverse dir. & spanning files.
+  ^O^N  ^On         *  Search forward for (N-th) OSC8 hyperlink.
+  ^O^P  ^Op         *  Search backward for (N-th) OSC8 hyperlink.
+  ^O^L  ^Ol            Jump to the currently selected OSC8 hyperlink.
+  ESC-u                Undo (toggle) search highlighting.
+  ESC-U                Clear search highlighting.
+  &pattern          *  Display only matching lines.
+        ---------------------------------------------------
+        A search pattern may begin with one or more
+ of:
+        ^N or !  Search for NON-matching lines.
+        ^E or *  Search multiple files (pass thru END OF FILE).
+        ^F or @  Start search at FIRST file (for /) or last file (for ?).
+        ^K       Highlight matches, but don't move (KEEP position).
+        ^R       Don't use REGULAR EXPRESSIONS.
+        ^S n     Search for match in n-th parenthesized subpattern.
+        ^W       WRAP search if no match found.
+        ^L       Enter next character literally into pattern.
+ ---------------------------------------------------------------------------
+
+                           JUMPING
+
+  g  <  ESC-<       *  Go to first line in file (or line N).
+  G  >  ESC->       *  Go to last line in file (or line N).
+  p  %              *  Go to beginning of file (or 
+N percent into file).
+  t                 *  Go to the (N-th) next tag.
+  T                 *  Go to the (N-th) previous tag.
+  {  (  [           *  Find close bracket } ) ].
+  }  )  ]           *  Find open bracket { ( [.
+  ESC-^F <c1> <c2>  *  Find close bracket <c2>.
+  ESC-^B <c1> <c2>  *  Find open bracket <c1>.
+        ---------------------------------------------------
+        Each "find close bracket" command goes forward to the close bracket 
+          matching the (N-th) open bracket in the top line.
+        Each "find open bracket" command goes backward to the open bracket 
+          matching the (N-th) close bracket in the bottom line.
+
+  m<letter>            Mark the current top line with <letter>.
+  M<letter>            Mark the current bottom line with <letter>.
+  '<letter>            Go to a previously marked position.
+  ''                   Go to the previous position.
+  t                 *  Go to the (N-th) next tag.
+  T                 *  Go to the (N-th) previous ta
+g.
+  {  (  [           *  Find close bracket } ) ].
+  }  )  ]           *  Find open bracket { ( [.
+  ESC-^F <c1> <c2>  *  Find close bracket <c2>.
+  ESC-^B <c1> <c2>  *  Find open bracket <c1>.
+        -------------------------------------------
+--------
+        Each "find close bracket" command goes forw
+ard to the close bracket 
+          matching the (N-th) open bracket in the t
+op line.
+        Each "find open bracket" command goes backw
+ard to the open bracket 
+          matching the (N-th) close bracket in the 
+bottom line.
+
+  m<letter>            Mark the current top line wi
+th <letter>.
+  M<letter>            Mark the current bottom line
+ with <letter>.
+  '<letter>            Go to a previously marked po
+sition.
+  ''                   Go to the previous position.
+  ^X^X                 Same as '.
+  ESC-m<letter>        Clear a mark.
+  ^X^X                 Same as '.
+  ESC-m<letter>        Clear a mark.
+        ---------------------------------------------------
+        A mark is any upper-case or lower-case letter.
+        Certain marks are predefined:
+             ^  means  beginning of the file
+             $  means  end of the file
+ ---------------------------------------------------------------------------
+
+                        CHANGING FILES
+
+  :e [file]            Examine a new file.
+  ^X^V                 Same as :e.
+  :n                *  Examine the (N-th) next file from the command line.
+  :p                *  Examine the (N-th) previous file from the command line.
+  :x                *  Examine the first (or N-th) file from the command line.
+  ^O^O                 Open the currently selected OSC8 hyperlink.
+  :d                   Delete the current file from the command line list.
+  =  ^G  :f            Print current file name.
+ ---------------------------------------------------------------------------
+
+                    MISCELLANEOUS COMMANDS
+
+  -<flag>              Toggle a command line option [see OPTIONS below].
+  --<name>             Toggle a command line option, by name.
+  _<flag>              Display the setting of a command line option.
+  __<name>             Display the setting of an option, by name.
+  +cmd                 Execute the less cmd each time a new file is examined.
+
+  !command             Execute the shell command with $SHELL.
+  #command             Execute the shell command, expanded like a prompt.
+  |Xcommand            Pipe file between current po
+s & mark X to shell command.
+  s file               Save input to a file.
+  v                    Edit the current file with $VISUAL or $EDITOR.
+  V                    Print version number of "less".
+ ---------------------------------------------------------------------------
+
+                           OPTIONS
+
+        Most options may be changed either on the command line,
+        or from within less by using the - or -- command.
+        Options may be given in one of two forms: either a single
+        character preceded by a -, or a name preceded by --.
+
+  -?  ........  --help
+                  Display help (from command line).
+  -a  ........  --search-skip-screen
+                  Search skips current screen.
+  -A  ........  --SEARCH-SKIP-SCREEN
+
+                   SUMMARY OF LESS COMMANDS
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a number, N.
+      Notes in parentheses indicate the behavior if N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N lines).
+  b  ^B  ESC-v      *  Backward one window (or N lines).
+  z                 *  Forward  one window (and set window to N).
+  w                 *  Backward one window (and set window to N).
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
+  d  ^D             *  Forward  one half-window (and set half-window to N).
+  u  ^U             *  Backward one half-window (and set half-window to N).
+  ESC-)  RightArrow *  Right one half screen width (or N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width (or N positions).
+  ESC-}  ^RightArrow   Right to last column displayed.
+  ESC-{  ^LeftArrow    Left  to first column.
+  F                    Forward forever; like "tail -f".
+  ESC-F                Like F but stop when search pattern is found.
+  r  ^R  ^L            Repaint screen.
+  R                    Repaint screen, discarding buffered input.
+(or N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width 
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a n
+umber, N.
+      Notes in parentheses indicate the behavior if
+ N is given.
+      A key preceded by a caret indicates the Ctrl 
+key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ --------------------------------------------------
+-------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N li
+nes).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N li
+nes).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N li
+nes).
+  b  ^B  ESC-v      *  Backward one window (or N li
+...skipping...
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a number, N.
+      Notes in parentheses indicate the behavior if N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N lines).
+  b  ^B  ESC-v      *  Backward one window (or N li
+nes).
+...skipping...
+ ctrl-L ................................... Complete filename, list all.
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+pushUniqueCategorizedServer|hasMalayalamDub|hasKannadaDub|hasRaw|discoverZanixServersForEpisode: No su
+Finishing logfile... (interrupt to abort)sh: 1: Syntax error: end of file unexpected
+...skipping...
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a n
+umber, N.
+      Notes in parentheses indicate the behavior if
+ N is given.
+      A key preceded by a caret indicates the Ctrl 
+key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ --------------------------------------------------
+-------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N li
+nes).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N li
+nes).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N li
+nes).
+  b  ^B  ESC-v      *  Backward one window (or N li
+...skipping...
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a number, N.
+      Notes in parentheses indicate the behavior if N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N lines).
+  b  ^B  ESC-v      *  Backward one window (or N li
+nes).
+  z                 *  Forward  one window (and set window to N).
+  w                 *  Backward one window (and set window to N).
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
+  d  ^D             *  Forward  one half-window (and set half-window to N).
+  u  ^U             *  Backward one half-window (and set half-window to N).
+  ESC-)  RightArrow *  Right one half screen width (or N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width 
+...skipping...
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N lines).
+  b  ^B  ESC-v      *  Backward one window (or N lines).
+  z                 *  Forward  one window (and set window to N).
+  w                 *  Backward one window (and set window to N).
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
+  d  ^D             *  Forward  one half-window (an
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a n
+umber, N.
+      Notes in parentheses indicate the behavior if
+ N is given.
+      A key preceded by a caret indicates the Ctrl 
+key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ --------------------------------------------------
+-------------------------
+
+                           MOVING
+d set half-window to N).
+  u  ^U             *  Backward one half-window (and set half-window to N).
+  ESC-)  RightArrow *  Right one half screen width (or N positions).
+  ESC-(  LeftArrow  *  Left  one half screen width 
+(or N positions).
+sh: 1: Syntax error: Unterminated quoted string
+...skipping...
+ HOME ........................... ESC-0 ... Move cursor to start of line.
+ END ............................ ESC-$ ... Move cursor to end of line.
+ BACKSPACE ................................ Delete char to left of cursor.
+ DELETE ......................... ESC-x ... Delete char under cursor.
+ ctrl-BACKSPACE   ESC-BACKSPACE ........... Delete word to left of cursor.
+ ctrl-DELETE .... ESC-DELETE .... ESC-X ... Delete word under cursor.
+ ctrl-U ......... ESC (MS-DOS only) ....... Delete entire line.
+ UpArrow ........................ ESC-k ... Retrieve previous command line.
+ DownArrow ...................... ESC-j ... Retrieve next command line.
+ TAB ...................................... Complete filename & cycle.
+ SHIFT-TAB ...................... ESC-TAB   Complete filename & reverse cycle.
+ ctrl-L ................................... Complete filename, list all.
+...skipping...
+        These keys can be used to edit text being e
+ntered 
+        on the "command line" at the bottom of the 
+screen.
+
+ RightArrow ..................... ESC-l ... Move cu
+rsor right one character.
+ LeftArrow ...................... ESC-h ... Move cu
+rsor left one character.
+ ctrl-RightArrow  ESC-RightArrow  ESC-w ... Move cu
+rsor right one word.
+ ctrl-LeftArrow   ESC-LeftArrow   ESC-b ... Move cu
+rsor left one word.
+ HOME ........................... ESC-0 ... Move cursor to start of line.
+ END ............................ ESC-$ ... Move cursor to end of line.
+ BACKSPACE ................................ Delete char to left of cursor.
+ DELETE ......................... ESC-x ... Delete char under cursor.
+ ctrl-BACKSPACE   ESC-BACKSPACE ........... Delete word to left of cursor.
+ ctrl-DELETE .... ESC-DELETE .... ESC-X ... Delete 
+...skipping...
+ ctrl-L ................................... Complete filename, list all.
+~
+~
+ ctrl-L ................................... Complet
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a n
+umber, N.
+      Notes in parentheses indicate the behavior if
+ N is given.
+      A key preceded by a caret indicates the Ctrl 
+key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ --------------------------------------------------
+-------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N li
+nes).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N li
+nes).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N li
+nes).
+  b  ^B  ESC-v      *  Backward one window (or N li
+...skipping...
+
+                   SUMMARY OF LESS COMMANDS
+
+      Commands marked with * may be preceded by a number, N.
+      Notes in parentheses indicate the behavior if N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MOVING
+
+  e  ^E  j  ^N  CR  *  Forward  one line   (or N lines).
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or N lines).
+  f  ^F  ^V  SPACE  *  Forward  one window (or N lines).
+  b  ^B  ESC-v      *  Backward one window (or N li
+nes).
+...skipping...
+ ctrl-L ................................... Complete filename, list all.
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+switchSeqRef|preferredServerCategoryRef|pendingAniVaultAutoEpRef|handleSwitchAniVaultServer|isAutoFallback|fetchEpisodeServers|baseCats|prefCat|hasMalayalamDub|hasRaw|WAW_AUDIO: No such file or directory  (press RETURN)
